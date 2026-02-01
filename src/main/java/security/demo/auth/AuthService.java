@@ -1,8 +1,9 @@
-package security.auth;
+package security.demo.auth;
 
 import java.util.Optional;
 
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -11,21 +12,26 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
-import security.dto.LoginRequestDto;
-import security.dto.LoginResponseDto;
-import security.dto.SignupResponseDto;
-import security.entity.User;
-import security.repository.AuthRepository;
+import security.demo.dto.LoginRequestDto;
+import security.demo.dto.LoginResponseDto;
+import security.demo.dto.SignupResponseDto;
+import security.demo.entity.User;
+import security.demo.repository.AuthRepository;
 
 @Service
-@RequiredArgsConstructor
 public class AuthService {
 
-    private final AuthRepository authRepo;
-    private final AuthUtil authUtil;
-
-    private final AuthenticationManager authenticationManager;
-    private final PasswordEncoder passwordEncoder;
+	@Autowired
+    private AuthRepository authRepo;
+	
+	@Autowired
+    private AuthUtil authUtil;
+	
+	@Autowired
+    private AuthenticationManager authenticationManager;
+	
+	@Autowired
+    private PasswordEncoder passwordEncoder;
 
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
         // TODO Auto-generated method stub

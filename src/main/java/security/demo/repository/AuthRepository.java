@@ -1,4 +1,4 @@
-package security.repository;
+package security.demo.repository;
 
 import java.util.Optional;
 
@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import org.springframework.stereotype.Repository;
 
-import security.entity.User;
+import security.demo.entity.User;
 
 @Repository
 public interface AuthRepository extends JpaRepository<User,Long>{
